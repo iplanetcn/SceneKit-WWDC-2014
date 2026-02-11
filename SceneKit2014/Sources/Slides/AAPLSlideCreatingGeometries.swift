@@ -464,7 +464,7 @@ class AAPLSlideCreatingGeometries: APPLSlide {
 
         // A material shared by all the primitives
         let sharedMaterial = SCNMaterial()
-        sharedMaterial.reflective.contents = NSImage(named: "envmap")
+        sharedMaterial.reflective.contents = NSImage(named: NSImage.Name(rawValue: "envmap"))
         sharedMaterial.reflective.intensity = 0.2
         sharedMaterial.isDoubleSided = true
 
@@ -659,11 +659,11 @@ class AAPLSlideCreatingGeometries: APPLSlide {
                                    elements:[element])
         // Add textures
         geometry.firstMaterial = SCNMaterial()
-        geometry.firstMaterial?.diffuse.contents = NSImage(named: "moebius")
+        geometry.firstMaterial?.diffuse.contents = NSImage(named: NSImage.Name(rawValue: "moebius"))
         geometry.firstMaterial?.diffuse.wrapS = .repeat
         geometry.firstMaterial?.diffuse.wrapT = .repeat
         geometry.firstMaterial?.isDoubleSided = true
-        geometry.firstMaterial?.reflective.contents = NSImage(named: "envmap")
+        geometry.firstMaterial?.reflective.contents = NSImage(named: NSImage.Name(rawValue: "envmap"))
         geometry.firstMaterial?.reflective.intensity = 0.3
 
         return geometry
@@ -671,24 +671,23 @@ class AAPLSlideCreatingGeometries: APPLSlide {
 
     func attributedString(with string: String) -> NSAttributedString {
         let font = NSFont(name: "Avenir Next Heavy", size:288)
-        let attributes: [String : Any] = [NSFontAttributeName : font!]
-        return NSMutableAttributedString(string: string,
-                                         attributes: attributes)
+        let attributes: [NSAttributedStringKey : Any] = [NSAttributedStringKey.font : font!]
+        return NSMutableAttributedString(string: string, attributes: attributes)
     }
 
     func textFrontMaterial() -> SCNMaterial {
         let material = SCNMaterial()
         material.diffuse.contents = NSColor.black
-        material.reflective.contents = NSImage(named: "envmap")
+        material.reflective.contents = NSImage(named: NSImage.Name(rawValue: "envmap"))
         material.reflective.intensity = 0.5
-        material.multiply.contents = NSImage(named: "gradient2")
+        material.multiply.contents = NSImage(named: NSImage.Name(rawValue: "gradient2"))
         return material
     }
 
     func textSideAndChamferMaterial() -> SCNMaterial {
         let material = SCNMaterial()
         material.diffuse.contents = NSColor.white
-        material.reflective.contents = NSImage(named: "envmap")
+        material.reflective.contents = NSImage(named: NSImage.Name(rawValue: "envmap"))
         material.reflective.intensity = 0.4
         return material
     }

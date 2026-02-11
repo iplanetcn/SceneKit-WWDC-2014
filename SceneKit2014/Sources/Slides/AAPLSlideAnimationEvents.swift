@@ -88,7 +88,7 @@ class AAPLSlideAnimationEvents: APPLSlide {
                 
                 // Warm up NSSound by playing an empty sound.
                 // Otherwise the first sound may take some time to start playing and will be desynchronised.
-                NSSound(named: "bossaggro")?.play()
+                NSSound(named: NSSound.Name(rawValue: "bossaggro"))?.play()
             }
         case 1:
             do {
@@ -164,12 +164,12 @@ class AAPLSlideAnimationEvents: APPLSlide {
             let swipeSoundEventBlock: SCNAnimationEventBlock = {
                 //(animation: CAAnimation, animatedObject: Any, playingBackward: Bool) -> Void in
                 animation, animatedObject, playingBackward in
-                NSSound(named: "swipe")!.play()
+                NSSound(named: NSSound.Name(rawValue: "swipe"))!.play()
             }
             let deathSoundEventBlock: SCNAnimationEventBlock = {
                 animation, animatedObject, playingBackward in
                 //(animation: CAAnimation, animatedObject: Any, playingBackward: Bool) -> Void in
-                NSSound(named: "death")!.play()
+                NSSound(named: NSSound.Name(rawValue: "death"))!.play()
             }
 
             animation?.animationEvents = [SCNAnimationEvent(keyTime: 0.0,
@@ -182,7 +182,7 @@ class AAPLSlideAnimationEvents: APPLSlide {
             // Create an animation event and set it to the animation
             let swordSoundEventBlock: SCNAnimationEventBlock = {
                 animation, animatedObject, playingBackward in
-                NSSound(named: "attack4")!.play()
+                NSSound(named: NSSound.Name(rawValue: "attack4"))!.play()
             }
             animation?.animationEvents = [SCNAnimationEvent(keyTime: 0.4,
                                                             block: swordSoundEventBlock)]
@@ -195,7 +195,7 @@ class AAPLSlideAnimationEvents: APPLSlide {
             // Create an animation event and set it to the animation
             let stepSoundEventBlock: SCNAnimationEventBlock = {
                 animation, animatedObject, playingBackward in
-                NSSound(named: "walk")!.play()
+                NSSound(named: NSSound.Name(rawValue: "walk"))!.play()
             }
             animation?.animationEvents = [SCNAnimationEvent(keyTime: 0.2,
                                                             block: stepSoundEventBlock),

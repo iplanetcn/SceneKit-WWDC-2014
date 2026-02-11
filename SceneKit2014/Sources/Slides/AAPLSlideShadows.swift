@@ -187,7 +187,7 @@ class AAPLSlideShadows: APPLSlide {
             node.position = SCNVector3Make(0, 220, 0)
             node.light?.zNear = 10
             node.light?.zFar = 1000
-            node.light?.gobo?.contents = NSImage(named: "blobShadow")
+            node.light?.gobo?.contents = NSImage(named: NSImage.Name(rawValue: "blobShadow"))
             node.light?.gobo?.intensity = 0.65
             node.light?.shadowMode = .modulated
 

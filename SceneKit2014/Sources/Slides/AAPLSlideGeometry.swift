@@ -234,8 +234,8 @@ class AAPLSlideGeometry: APPLSlide {
         let normalsVisualizationNode = SCNNode()
 
         // Retrieve the positions and normals of the vertices from the model
-        let positionSource = node.geometry?.getGeometrySources(for: .vertex)[0]
-        let normalSource = node.geometry?.getGeometrySources(for: .normal)[0]
+        let positionSource = node.geometry?.sources(for: .vertex)[0]
+        let normalSource = node.geometry?.sources(for: .normal)[0]
 
 
         // Get vertex and normal (data buffer) bytes

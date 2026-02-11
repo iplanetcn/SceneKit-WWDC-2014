@@ -267,7 +267,7 @@ class AAPLSlideConstraints: APPLSlide {
 
         let arrowMaterial = SCNMaterial()
         arrowMaterial.diffuse.contents = NSColor.white
-        arrowMaterial.reflective.contents = NSImage(named: "chrome")
+        arrowMaterial.reflective.contents = NSImage(named: NSImage.Name(rawValue: "chrome"))
 
         let arrowContainer = SCNNode()
         arrowContainer.name = "arrowContainer"

@@ -50,7 +50,7 @@ class AAPLSlideImplicitAnimations: APPLSlide {
                                             -CGFloat.pi * 0.7)
         torusNode.geometry?.firstMaterial?.diffuse.contents = NSColor.red
         torusNode.geometry?.firstMaterial?.specular.contents = NSColor.white
-        torusNode.geometry?.firstMaterial?.reflective.contents = NSImage(named: "envmap")
+        torusNode.geometry?.firstMaterial?.reflective.contents = NSImage(named: NSImage.Name(rawValue: "envmap"))
         torusNode.geometry?.firstMaterial?.fresnelExponent = 0.7
         
         _animatedNode?.addChildNode(torusNode)

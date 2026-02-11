@@ -66,7 +66,7 @@ class AAPLSlideIK: APPLSlide, SCNSceneRendererDelegate {
         _attack?.speed = 0.75
 
         _attack?.animationEvents = [SCNAnimationEvent(keyTime: 0.55, block: {
-            (animation: CAAnimation, animatedObject: Any, playingBackward: Bool) -> Void in
+            (animation: SCNAnimationProtocol, animatedObject: Any, playingBackward: Bool) -> Void in
             if (self._ikActive!) {
                 self.destroyTarget()
             }

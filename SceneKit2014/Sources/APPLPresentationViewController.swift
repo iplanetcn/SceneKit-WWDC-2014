@@ -754,7 +754,7 @@ class AAPLPresentationViewController: NSViewController {
         NSColor.black.set()
 
         let rect = NSMakeRect(0, 0, size.width, size.height)
-        NSRectFill(rect)
+        rect.fill()
         bitmap.draw(in: rect,
                     from: NSZeroRect,
                     operation: .sourceOver,

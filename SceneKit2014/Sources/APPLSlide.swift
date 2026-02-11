@@ -12,6 +12,8 @@ The AAPLSlide class represents a slide. A slide owns a node tree, some propertie
 import SceneKit
 
 // This is the super class of all slide classes.
+// @objcMembers exposes properties to Objective-C runtime for KVC (plist Parameters)
+@objcMembers
 class APPLSlide: NSObject {
     var contentNode: SCNNode
     var groundNode: SCNNode

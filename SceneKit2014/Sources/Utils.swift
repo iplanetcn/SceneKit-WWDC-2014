@@ -13,8 +13,8 @@ import SceneKit
 import GLKit
 import Cocoa
 
-var titleAttributes: [String: Any]? = nil
-var centeredTitleAttributes: [String: Any]? = nil
+var titleAttributes: [NSAttributedStringKey: Any]? = nil
+var centeredTitleAttributes: [NSAttributedStringKey: Any]? = nil
 
 enum AAPLLabelSize: UInt {
     case small = 1
@@ -251,7 +251,7 @@ extension SCNNode {
                                  alpha: alpha)
 
         lightColor.set()
-        NSRectFill(drawFrame)
+        drawFrame.fill()
 
         var fillpath: NSBezierPath
 
@@ -292,10 +292,10 @@ extension SCNNode {
                                              alpha:0.5)
 
                 titleAttributes = [
-                    NSFontAttributeName             : font!,
-                    NSForegroundColorAttributeName  : NSColor.white,
-                    NSShadowAttributeName           : shadow,
-                    NSParagraphStyleAttributeName   : paraphStyle
+                    NSAttributedStringKey.font             : font!,
+                    NSAttributedStringKey.foregroundColor  : NSColor.white,
+                    NSAttributedStringKey.shadow           : shadow,
+                    NSAttributedStringKey.paragraphStyle   : paraphStyle
                 ]
 
 
@@ -303,10 +303,10 @@ extension SCNNode {
                 centeredParaphStyle.alignment = .center
                 // unwrapped the font?
                 centeredTitleAttributes = [
-                    NSFontAttributeName             : font!,
-                    NSForegroundColorAttributeName  : NSColor.white,
-                    NSShadowAttributeName           : shadow,
-                    NSParagraphStyleAttributeName   : centeredParaphStyle
+                    NSAttributedStringKey.font             : font!,
+                    NSAttributedStringKey.foregroundColor  : NSColor.white,
+                    NSAttributedStringKey.shadow           : shadow,
+                    NSAttributedStringKey.paragraphStyle   : centeredParaphStyle
                 ]
             }
 
@@ -375,7 +375,7 @@ extension SCNNode {
                              size: CGFloat,
                              isLit: Bool) -> SCNNode {
 
-        return self.asc_planeNode(withImage: NSImage(named: name)!,
+        return self.asc_planeNode(withImage: NSImage(named: NSImage.Name(rawValue: name))!,
                                   size: size,
                                   isLit: isLit)
     }
@@ -511,13 +511,13 @@ extension NSImage {
     class func asc_imageForApplication(named name: String) -> NSImage {
         var image: NSImage? = nil
 
-        if let path = NSWorkspace.shared().fullPath(forApplication: name) {
-            image = NSWorkspace.shared().icon(forFile: path)
+        if let path = NSWorkspace.shared.fullPath(forApplication: name) {
+            image = NSWorkspace.shared.icon(forFile: path)
             image = image?.asc_copy(withResolution: 512)
         }
 
         if (image == nil) {
-            image = NSImage(named: NSImageNameCaution)
+            image = NSImage(named: NSImage.Name.caution)
         }
 
         return image!

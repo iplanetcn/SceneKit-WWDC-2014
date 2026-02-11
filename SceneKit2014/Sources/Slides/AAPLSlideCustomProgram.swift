@@ -71,7 +71,7 @@ class AAPLSlideCustomProgram: APPLSlide, SCNProgramDelegate {
                         sourceGeometry geometry: SCNGeometry) -> SCNGeometry {
 
         // Expect only 1 such array
-        let vertexSource = geometry.getGeometrySources(for: .vertex)[0]
+        let vertexSource = geometry.sources(for: .vertex)[0]
 
         let vectorCount = vertexSource.vectorCount
         let vertexCount = vectorCount * 3

@@ -29,7 +29,7 @@ class AAPLAppDelegate: NSObject, NSApplicationDelegate, APPLPresentationDelegate
         // Start the presentation
         self.window.contentView?.addSubview(presentationViewController!.presentationView)
         presentationViewController?.presentationView.frame = (self.window.contentView?.bounds)!
-        presentationViewController?.presentationView.autoresizingMask = [.viewWidthSizable, .viewHeightSizable]
+        presentationViewController?.presentationView.autoresizingMask = [.width, .height]
     }
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
@@ -115,7 +115,7 @@ class AAPLAppDelegate: NSObject, NSApplicationDelegate, APPLPresentationDelegate
     }
 
     func disableDisplaySleeping() {
-        let reasonForActivity = String("Scene Kit Presentation")! as CFString
+        let reasonForActivity = "Scene Kit Presentation" as CFString
         IOPMAssertionCreateWithName(kIOPMAssertionTypeNoDisplaySleep as CFString,
                                     IOPMAssertionLevel(kIOPMAssertionLevelOn),
                                     reasonForActivity,

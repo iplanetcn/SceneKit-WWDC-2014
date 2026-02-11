@@ -44,7 +44,7 @@ class AAPLSlideSceneGraphSummary: APPLSlide {
                                                     height: 1,
                                                     length: 1,
                                                     chamferRadius: 0)
-                wireframeBoxNode?.geometry?.firstMaterial!.diffuse.contents = NSImage(named: "box_wireframe")
+                wireframeBoxNode?.geometry?.firstMaterial!.diffuse.contents = NSImage(named: NSImage.Name(rawValue: "box_wireframe"))
                 wireframeBoxNode?.geometry?.firstMaterial!.lightingModel = .constant    // no lighting
                 wireframeBoxNode?.geometry?.firstMaterial!.isDoubleSided = true         // double sided
 

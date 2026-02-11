@@ -140,7 +140,7 @@ class AAPLSlideMaterialLayer: APPLSlide {
                     // too small it will appear scaled up and blurry, and if it is too big it will be slow
                     let playerLayer = AVPlayerLayer()
                     playerLayer.player = player;
-                    playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill
+                    playerLayer.videoGravity = AVLayerVideoGravity.resizeAspectFill
                     playerLayer.frame = CGRect(origin: CGPoint(x: 0.0, y: 0.0),
                                                size: CGSize(width: 600.0, height: 800.0))
 
@@ -208,7 +208,7 @@ class AAPLSlideMaterialLayer: APPLSlide {
         }
     }
     
-    func playerItemDidReachEnd(_ notification: NSNotification) {
+    @objc func playerItemDidReachEnd(_ notification: NSNotification) {
             let playerItem = notification.object as! AVPlayerItem
             playerItem.seek(to: kCMTimeZero)
     }
